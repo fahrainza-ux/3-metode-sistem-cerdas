@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- ================= CARD KPI ================= -->
+<div class="row text-center mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            Total Produksi<br>
+            <b class="fs-4">{{ total }}</b>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm bg-success text-white">
+            Total OK<br>
+            <b class="fs-4">{{ ok_count }}</b>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm bg-danger text-white">
+            Total Defect<br>
+            <b class="fs-4">{{ defect }}</b>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm bg-warning">
+            Defect Rate<br>
+            <b class="fs-4">{{ rate }}%</b>
+        </div>
+    </div>
+</div>
+
+<!-- ================= RESET BUTTON ================= -->
+<div class="text-end mb-3">
+    <form action="{{ url_for('reset_data') }}" method="POST"
+          onsubmit="return confirm('Yakin ingin menghapus SEMUA data produksi?');">
+        <button type="submit" class="btn btn-danger">
+            🔄 Reset Data Produksi
+        </button>
+    </form>
+</div>
+
+<hr>
+
+<!-- ================= GRAFIK KONVERGENSI ================= -->
+<h5 class="text-center mt-4">📊 Grafik Konvergensi GA – PSO – ACO</h5>
+<div class="text-center">
+    <img src="{{ url_for('static', filename='convergence.png') }}"
+         class="img-fluid border rounded shadow-sm">
+</div>
+
+<hr>
+
+<!-- ================= TABEL OPTIMASI ================= -->
+<h5 class="text-center mt-4">📈 Hasil Optimasi Parameter</h5>
+<table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Metode</th>
+            <th>BHF</th>
+            <th>μ</th>
+            <th>Die</th>
+            <th>Punch</th>
+            <th>Thinning</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>GA</b></td>
+            <td>{{ ga.bhf|round(2) }}</td>
+            <td>{{ ga.mu|round(4) }}</td>
+            <td>{{ ga.die|round(2) }}</td>
+            <td>{{ ga.punch|round(2) }}</td>
+            <td>{{ ga.thinning|round(6) }}</td>
+        </tr>
+        <tr>
+            <td><b>PSO</b></td>
+            <td>{{ pso.bhf|round(2) }}</td>
+            <td>{{ pso.mu|round(4) }}</td>
+            <td>{{ pso.die|round(2) }}</td>
+            <td>{{ pso.punch|round(2) }}</td>
+            <td>{{ pso.thinning|round(6) }}</td>
+        </tr>
+        <tr>
+            <td><b>ACO</b></td>
+            <td>{{ aco.bhf|round(2) }}</td>
+            <td>{{ aco.mu|round(4) }}</td>
+            <td>{{ aco.die|round(2) }}</td>
+            <td>{{ aco.punch|round(2) }}</td>
+            <td>{{ aco.thinning|round(6) }}</td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}
